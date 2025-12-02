@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> MAA DANTESHWARI| World-Class PATHOLOGY LAB </title>
+    <meta name="description" content="Enterprise grade diagnostic laboratory services.">
+
+    <!-- 1. TAILWIND CSS (For Premium Styling) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a', /* Slate 900 */
+                        accent: '#0ea5e9',  /* Sky 500 */
+                        gold: '#d4af37',
+                        surface: '#f8fafc',
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 2. FONTS -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+        rel="stylesheet">
+
+    <!-- 3. ICONS -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- 4. SWIPER JS (Hero Slider) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- 5. AOS ANIMATION -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Custom Overrides */
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Swiper Hero Customization */
+        .swiper-slide {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .swiper-slide img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: zoomEffect 20s infinite alternate;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .swiper-pagination-bullet {
+            width: 12px;
+            height: 12px;
+            background: white;
+            opacity: 0.5;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: #0ea5e9;
+            opacity: 1;
+        }
+
+        @keyframes zoomEffect {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        #mobile-menu.closed {
+            transform: translateX(100%);
+        }
+
+        /* Loader */
+        #preloader {
+            transition: opacity 0.5s ease-out, visibility 0.5s;
+        }
+    </style>
+</head>
+
+<body class="text-slate-700 bg-white antialiased overflow-x-hidden">
+
+    <!-- PRELOADER -->
+    <div id="preloader" class="fixed inset-0 z-[9999] bg-primary flex items-center justify-center">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 tracking-tighter">MAA DANTESHWARI<span
+                    class="text-accent">PATHOLOGY LAB</span></h1>
+            <div class="w-48 h-1 bg-white/20 rounded-full mx-auto overflow-hidden">
+                <div
+                    class="h-full bg-accent animate-[ping_2s_cubic-bezier(0,0,0.2,1)_infinite] w-full origin-left scale-x-50">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold text-white flex items-center gap-2 group nav-text transition-colors">
+                <i
+                    class="ph-fill ph-dna text-accent text-3xl group-hover:rotate-180 transition-transform duration-700"></i>
+                <span>MAA DANTESHWARI<span class="text-accent">PATHOLOGY LAB</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="#home"
+                    class="text-white/90 hover:text-accent font-medium text-sm uppercase tracking-wider nav-text transition-colors">Home</a>
+                <a href="#about"
+                    class="text-white/90 hover:text-accent font-medium text-sm uppercase tracking-wider nav-text transition-colors">About</a>
+                <a href="#tests"
+                    class="text-white/90 hover:text-accent font-medium text-sm uppercase tracking-wider nav-text transition-colors">Tests
+                    & Packages</a>
+                <a href="#technology"
+                    class="text-white/90 hover:text-accent font-medium text-sm uppercase tracking-wider nav-text transition-colors">Technology</a>
+                <a href="#contact"
+                    class="text-white/90 hover:text-accent font-medium text-sm uppercase tracking-wider nav-text transition-colors">Contact</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+                <button onclick="openModal('bookingModal')"
+                    class="hidden md:flex bg-accent hover:bg-sky-600 text-white px-8 py-3 rounded-full font-semibold transition-all transform hover:-translate-y-1 shadow-lg shadow-sky-500/30">
+                    Book Visit
+                </button>
+                <!-- Mobile Toggle -->
+                <button onclick="toggleMenu()" class="lg:hidden text-white nav-text text-3xl">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div id="mobile-menu"
+        class="fixed inset-y-0 right-0 w-80 bg-white z-[60] shadow-2xl closed flex flex-col p-8 lg:hidden">
+        <div class="flex justify-between items-center mb-10">
+            <h2 class="text-2xl font-bold text-primary">Menu</h2>
+            <button onclick="toggleMenu()" class="text-3xl text-slate-400 hover:text-red-500 transition-colors">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-6 text-lg font-medium text-slate-600">
+            <a href="#home" onclick="toggleMenu()" class="hover:text-accent border-b pb-2">Home</a>
+            <a href="#about" onclick="toggleMenu()" class="hover:text-accent border-b pb-2">About</a>
+            <a href="#tests" onclick="toggleMenu()" class="hover:text-accent border-b pb-2">Tests & Packages</a>
+            <a href="#technology" onclick="toggleMenu()" class="hover:text-accent border-b pb-2">Technology</a>
+            <a href="#contact" onclick="toggleMenu()" class="hover:text-accent border-b pb-2">Contact Support</a>
+        </nav>
+        <div class="mt-auto">
+            <button onclick="toggleMenu(); openModal('bookingModal')"
+                class="w-full bg-primary text-white py-4 rounded-xl font-bold shadow-xl">
+                Book Appointment
+            </button>
+        </div>
+    </div>
+    <!-- Mobile Menu Overlay -->
+    <div id="menu-overlay" onclick="toggleMenu()"
+        class="fixed inset-0 bg-black/50 z-[55] hidden backdrop-blur-sm lg:hidden"></div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION (SWIPER) -->
+        <section id="home" class="relative">
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+
+                    <!-- SLIDE 1: General -->
+                    <div class="swiper-slide">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/50 to-transparent z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1579165466741-7f35a4755657?q=80&w=2000&auto=format&fit=crop"
+                            alt="Lab">
+                        <div class="container mx-auto px-6 relative z-20 h-full flex flex-col justify-center">
+                            <div class="max-w-3xl" data-aos="fade-up">
+                                <div
+                                    class="inline-block px-4 py-1 border border-white/30 rounded-full text-white/80 text-sm font-bold tracking-widest mb-6 backdrop-blur-md">
+                                    GLOBAL STANDARDS
+                                </div>
+                                <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+                                    Invisible Science.<br>
+                                    <span
+                                        class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">Visible
+                                        Care.</span>
+                                </h1>
+                                <p class="text-xl text-slate-200 mb-10 max-w-2xl font-light">
+                                    Experience the future of pathology with AI-driven analysis, robotics-led processing,
+                                    and a commitment to 100% accuracy.
+                                </p>
+                                <div class="flex gap-4">
+                                    <a href="#tests"
+                                        class="bg-accent hover:bg-sky-600 text-white px-8 py-4 rounded-full font-semibold transition-all">Explore
+                                        Tests</a>
+                                    <a href="#technology"
+                                        class="border border-white text-white hover:bg-white hover:text-primary px-8 py-4 rounded-full font-semibold transition-all">Our
+                                        Technology</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 2: Home Collection -->
+                    <div class="swiper-slide">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/60 to-transparent z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=2000&auto=format&fit=crop"
+                            alt="Home Collection">
+                        <div class="container mx-auto px-6 relative z-20 h-full flex flex-col justify-center">
+                            <div class="max-w-3xl">
+                                <div
+                                    class="inline-block px-4 py-1 border border-white/30 rounded-full text-white/80 text-sm font-bold tracking-widest mb-6 backdrop-blur-md">
+                                    CONVENIENCE REDEFINED
+                                </div>
+                                <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+                                    Lab at Your<br>Doorstep.
+                                </h1>
+                                <p class="text-xl text-slate-200 mb-10 max-w-2xl font-light">
+                                    Skip the traffic. Our highly trained phlebotomists arrive at your chosen time slot
+                                    with sterile, single-use kits.
+                                </p>
+                                <button onclick="openModal('bookingModal')"
+                                    class="bg-white text-primary hover:bg-slate-200 px-8 py-4 rounded-full font-semibold transition-all">Book
+                                    Home Visit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <!-- TRUST INDICATORS -->
+        <section class="bg-white py-10 border-b border-slate-100">
+            <div class="container mx-auto px-6">
+                <div
+                    class="flex flex-wrap justify-center md:justify-between items-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="flex items-center gap-3"><i class="ph-fill ph-certificate text-4xl text-gold"></i> <span
+                            class="font-bold text-xl">CAP Accredited</span></div>
+                    <div class="flex items-center gap-3"><i class="ph-fill ph-seal-check text-4xl text-accent"></i>
+                        <span class="font-bold text-xl">NABL Certified</span>
+                    </div>
+                    <div class="flex items-center gap-3"><i class="ph-fill ph-globe text-4xl text-primary"></i> <span
+                            class="font-bold text-xl">ISO 15189:2012</span></div>
+                    <div class="flex items-center gap-3"><i class="ph-fill ph-shield-check text-4xl text-green-600"></i>
+                        <span class="font-bold text-xl">100% Safe</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="py-24 bg-surface relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-1/3 h-full bg-slate-100/50 skew-x-12"></div>
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div data-aos="fade-right">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?q=80&w=1000&auto=format&fit=crop"
+                                class="rounded-3xl shadow-2xl relative z-10" alt="Doctor">
+                            <div
+                                class="absolute -bottom-10 -right-10 bg-white p-8 rounded-2xl shadow-xl z-20 animate-bounce-slow hidden md:block">
+                                <div class="text-4xl font-bold text-accent mb-1">12M+</div>
+                                <div class="text-slate-500 text-sm font-bold uppercase tracking-wide">Patients Served
+                                </div>
+                            </div>
+                            <div class="absolute -top-10 -left-10 w-32 h-32 bg-accent/10 rounded-full blur-2xl"></div>
+                        </div>
+                    </div>
+                    <div data-aos="fade-left">
+                        <span class="text-accent font-bold tracking-widest uppercase text-sm mb-2 block">Who We
+                            Are</span>
+                        <h2 class="text-4xl md:text-5xl font-bold text-primary mb-6 leading-tight">Uncompromising
+                            Quality.<br>Human Touch.</h2>
+                        <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                            Novagen is more than just a lab; we are your partners in health. We combine elite medical
+                            expertise with next-generation technology to deliver reports you can trust with your life.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6 mb-8">
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                                <i class="ph-fill ph-users-three text-3xl text-accent mb-3"></i>
+                                <h4 class="font-bold text-lg">250+ Experts</h4>
+                                <p class="text-sm text-slate-500">Pathologists & PhDs</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                                <i class="ph-fill ph-clock text-3xl text-accent mb-3"></i>
+                                <h4 class="font-bold text-lg">4hr Express</h4>
+                                <p class="text-sm text-slate-500">Rapid Reporting</p>
+                            </div>
+                        </div>
+                        <a href="#contact"
+                            class="text-primary font-bold border-b-2 border-primary pb-1 hover:text-accent hover:border-accent transition-colors">More
+                            About Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTS & PACKAGES -->
+        <section id="tests" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <span class="text-accent font-bold tracking-widest uppercase text-sm mb-2 block">Comprehensive
+                        Menu</span>
+                    <h2 class="text-4xl md:text-5xl font-bold text-primary mb-6">Popular Health Packages</h2>
+                    <p class="text-lg text-slate-600">Curated by top medical boards for preventive care and specific
+                        condition monitoring.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="group bg-white rounded-3xl p-8 border border-slate-100 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 relative overflow-hidden"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div
+                            class="absolute top-0 left-0 w-full h-2 bg-slate-200 group-hover:bg-slate-800 transition-colors">
+                        </div>
+                        <div class="mb-6">
+                            <span
+                                class="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-xs font-bold uppercase">Basic</span>
+                            <h3 class="text-2xl font-bold mt-4 text-primary">Vitality Check</h3>
+                            <p class="text-slate-500 text-sm mt-2">Essential annual screening</p>
+                        </div>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span class="text-4xl font-bold text-primary">$59</span>
+                            <span class="text-slate-400 text-sm">/ person</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-slate-600">
+                            <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-green-500"></i>
+                                Complete Blood Count</li>
+                            <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-green-500"></i>
+                                Thyroid Profile</li>
+                            <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-green-500"></i>
+                                Diabetes Screen</li>
+                        </ul>
+                        <button onclick="openModal('bookingModal')"
+                            class="w-full py-3 border border-slate-300 rounded-xl font-bold text-slate-700 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all">Book
+                            Now</button>
+                    </div>
+
+                    <!-- Card 2 (Featured) -->
+                    <div class="group bg-primary rounded-3xl p-8 border border-slate-800 shadow-2xl hover:-translate-y-2 transition-all duration-500 relative overflow-hidden"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div
+                            class="absolute top-0 right-0 bg-accent text-white text-xs font-bold px-4 py-1 rounded-bl-xl">
+                            POPULAR</div>
+                        <div
+                            class="absolute -right-20 -top-20 w-64 h-64 bg-accent/20 rounded-full blur-3xl group-hover:bg-accent/30 transition-all">
+                        </div>
+
+                        <div class="mb-6 relative z-10">
+                            <span
+                                class="bg-white/10 text-accent px-3 py-1 rounded-full text-xs font-bold uppercase">Comprehensive</span>
+                            <h3 class="text-2xl font-bold mt-4 text-white">Platinum Body</h3>
+                            <p class="text-slate-400 text-sm mt-2">Full body depth analysis</p>
+                        </div>
+                        <div class="flex items-baseline gap-1 mb-6 relative z-10">
+                            <span class="text-4xl font-bold text-white">$129</span>
+                            <span class="text-slate-400 text-sm">/ person</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-slate-300 relative z-10">
+                            <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-accent"></i> 85+
+                                Parameters</li>
+                            <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-accent"></i>
+                                Cardiac Risk Markers</li>
+                            <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-accent"></i>
+                                Vitamin D & B12</li>
+                            <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-accent"></i>
+                                Liver & Kidney Function</li>
+                        </ul>
+                        <button onclick="openModal('bookingModal')"
+                            class="w-full py-3 bg-accent text-white rounded-xl font-bold hover:bg-sky-400 transition-all relative z-10 shadow-lg shadow-sky-900/50">Book
+                            Now</button>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="group bg-white rounded-3xl p-8 border border-slate-100 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 relative overflow-hidden"
+                        data-aos="fade-up" data-aos-delay="300">
+                        <div
+                            class="absolute top-0 left-0 w-full h-2 bg-emerald-500 group-hover:bg-emerald-600 transition-colors">
+                        </div>
+                        <div class="mb-6">
+                            <span
+                                class="bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full text-xs font-bold uppercase">Senior
+                                Care</span>
+                            <h3 class="text-2xl font-bold mt-4 text-primary">Golden Years</h3>
+                            <p class="text-slate-500 text-sm mt-2">Specialized for 60+</p>
+                        </div>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span class="text-4xl font-bold text-primary">$99</span>
+                            <span class="text-slate-400 text-sm">/ person</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-slate-600">
+                            <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-emerald-500"></i>
+                                Bone Health Profile</li>
+                            <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-emerald-500"></i>
+                                Arthritis Screening</li>
+                            <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-emerald-500"></i>
+                                Iron Studies</li>
+                        </ul>
+                        <button onclick="openModal('bookingModal')"
+                            class="w-full py-3 border border-slate-300 rounded-xl font-bold text-slate-700 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition-all">Book
+                            Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNOLOGY (Dark Section) -->
+        <section id="technology" class="py-24 bg-primary relative overflow-hidden">
+            <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+            </div>
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/10 rounded-full blur-[100px]"></div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div data-aos="fade-up">
+                        <span
+                            class="text-accent font-bold tracking-widest uppercase text-sm mb-2 block">Infrastructure</span>
+                        <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">The Lab of<br>The
+                            Future.</h2>
+                        <p class="text-lg text-slate-400 mb-8 leading-relaxed">
+                            Our central processing laboratories utilize Roche Cobas® 8000 automated tracks, minimizing
+                            human touchpoints for zero-error processing. We employ proprietary AI algorithms to verify
+                            every result.
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="glass-dark p-6 rounded-xl flex gap-4 items-start">
+                                <div class="bg-accent/20 p-3 rounded-lg text-accent"><i
+                                        class="ph-fill ph-dna text-2xl"></i></div>
+                                <div>
+                                    <h4 class="text-white font-bold text-lg">Next-Gen Sequencing</h4>
+                                    <p class="text-slate-400 text-sm">Illumina NovaSeq™ 6000 for complex genomic
+                                        analysis.</p>
+                                </div>
+                            </div>
+                            <div class="glass-dark p-6 rounded-xl flex gap-4 items-start">
+                                <div class="bg-emerald-500/20 p-3 rounded-lg text-emerald-400"><i
+                                        class="ph-fill ph-thermometer-cold text-2xl"></i></div>
+                                <div>
+                                    <h4 class="text-white font-bold text-lg">Cold Chain Logistics</h4>
+                                    <p class="text-slate-400 text-sm">IoT-enabled temperature tracking during sample
+                                        transport.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative" data-aos="zoom-in">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1000&auto=format&fit=crop"
+                            class="rounded-3xl shadow-2xl border border-white/10" alt="Tech">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT / BOOKING -->
+        <section id="contact" class="py-24 bg-surface">
+            <div class="container mx-auto px-6">
+                <div class="bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col md:flex-row border border-slate-100"
+                    data-aos="fade-up">
+                    <div class="md:w-1/2 p-12 lg:p-20">
+                        <span class="text-accent font-bold tracking-widest uppercase text-sm mb-2 block">Get In
+                            Touch</span>
+                        <h2 class="text-4xl font-bold text-primary mb-6">Start Your Health Journey</h2>
+                        <p class="text-slate-600 mb-10">Whether you need a home collection or have a query about your
+                            report, our support team is available 24/7.</p>
+
+                        <div class="space-y-6 mb-10">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-12 h-12 bg-surface rounded-full flex items-center justify-center text-primary">
+                                    <i class="ph-fill ph-phone text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-slate-500 font-bold uppercase">Call Us</p>
+                                    <p class="text-lg font-bold text-primary">+1 (800) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-12 h-12 bg-surface rounded-full flex items-center justify-center text-primary">
+                                    <i class="ph-fill ph-envelope-simple text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-slate-500 font-bold uppercase">Email</p>
+                                    <p class="text-lg font-bold text-primary">care@novagen.com</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="openModal('bookingModal')"
+                            class="bg-primary text-white px-8 py-4 rounded-full font-bold hover:bg-slate-800 transition-all w-full md:w-auto text-center">Contact
+                            Support</button>
+                    </div>
+                    <div class="md:w-1/2 relative min-h-[400px]">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1000&auto=format&fit=crop"
+                            class="absolute inset-0 w-full h-full object-cover" alt="Support">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-primary text-slate-400 py-20 border-t border-slate-800">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <a href="#" class="text-2xl font-bold text-white flex items-center gap-2 mb-6">
+                        <i class="ph-fill ph-dna text-accent"></i>
+                        <span>MAA DANTESHWARI<span class="text-accent">PATHOLOGY LAB</span></span>
+                    </a>
+                    <p class="text-sm leading-relaxed mb-6">
+                        Empowering healthcare decisions through precision diagnostics. Accredited by the world's leading
+                        quality boards.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-accent hover:text-white transition-colors"><i
+                                class="ph-fill ph-facebook-logo"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-accent hover:text-white transition-colors"><i
+                                class="ph-fill ph-twitter-logo"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-accent hover:text-white transition-colors"><i
+                                class="ph-fill ph-linkedin-logo"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#about" class="hover:text-accent transition-colors">About Us</a></li>
+                        <li><a href="#tests" class="hover:text-accent transition-colors">Find a Test</a></li>
+                        <li><a href="#technology" class="hover:text-accent transition-colors">Technology</a></li>
+                        <li><a href="#contact" class="hover:text-accent transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Services</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" class="hover:text-accent transition-colors">Home Collection</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Corporate Wellness</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Hospital Management</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Clinical Trials</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Legal</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><button onclick="openModal('privacyModal')"
+                                class="hover:text-accent transition-colors">Privacy Policy</button></li>
+                        <li><button onclick="alert('Terms of Service content placeholder.')"
+                                class="hover:text-accent transition-colors">Terms of Service</button></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Accreditations</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs tracking-wide uppercase">
+                <p>&copy; 2024 MAA DANTESHWARI PATHOLOGY LAB. All rights reserved.</p>
+                <div class="mt-4 md:mt-0">Designed for Excellence</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: BOOKING -->
+    <div id="bookingModal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-primary/80 backdrop-blur-sm" onclick="closeModal('bookingModal')"></div>
+        <div
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-lg bg-white rounded-3xl p-8 shadow-2xl animate-fade-in-up">
+            <button onclick="closeModal('bookingModal')"
+                class="absolute top-6 right-6 text-slate-400 hover:text-red-500 text-2xl"><i
+                    class="ph-bold ph-x"></i></button>
+
+            <div class="text-center mb-8">
+                <div
+                    class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4 text-accent text-3xl">
+                    <i class="ph-fill ph-calendar-check"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-primary">Book Appointment</h3>
+                <p class="text-slate-500">Our representative will call you to confirm.</p>
+            </div>
+
+            <form
+                onsubmit="event.preventDefault(); alert('Booking Request Sent! We will call you shortly.'); closeModal('bookingModal');"
+                class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Full Name</label>
+                    <input type="text"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all"
+                        placeholder="John Doe" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Phone Number</label>
+                    <input type="tel"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all"
+                        placeholder="+1 (555) 000-0000" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Service Interest</label>
+                    <select
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all bg-white">
+                        <option>Home Collection</option>
+                        <option>Full Body Checkup</option>
+                        <option>Genetic Testing</option>
+                        <option>Other Query</option>
+                    </select>
+                </div>
+                <button type="submit"
+                    class="w-full bg-primary text-white font-bold py-4 rounded-xl shadow-lg hover:bg-slate-800 transition-all">Confirm
+                    Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: PRIVACY POLICY -->
+    <div id="privacyModal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-primary/80 backdrop-blur-sm" onclick="closeModal('privacyModal')"></div>
+        <div
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl bg-white rounded-3xl p-8 shadow-2xl h-[80vh] overflow-y-auto">
+            <button onclick="closeModal('privacyModal')"
+                class="absolute top-6 right-6 text-slate-400 hover:text-red-500 text-2xl"><i
+                    class="ph-bold ph-x"></i></button>
+
+            <h3 class="text-2xl font-bold text-primary mb-6">Privacy Policy</h3>
+            <div class="prose text-slate-600">
+                <p class="mb-4"><strong>Effective Date:</strong> October 2023</p>
+                <p class="mb-4">At MAA DANTESHWARI PATHOLOGY LAB, your health data privacy is paramount. This policy
+                    outlines how we collect,
+                    use, and protect your information.</p>
+
+                <h4 class="text-lg font-bold text-primary mt-6 mb-2">1. Data Collection</h4>
+                <p class="mb-4">We collect personal information (name, contact) and sensitive health data (test results)
+                    solely for diagnostic purposes.</p>
+
+                <h4 class="text-lg font-bold text-primary mt-6 mb-2">2. Security Measures</h4>
+                <p class="mb-4">All data is encrypted using AES-256 standards. Our databases are HIPAA compliant and
+                    regularly audited.</p>
+
+                <h4 class="text-lg font-bold text-primary mt-6 mb-2">3. Third Party Sharing</h4>
+                <p class="mb-4">We do not sell your data. Reports are shared only with you and your referring physician
+                    upon explicit consent.</p>
+            </div>
+            <div class="mt-8 pt-6 border-t">
+                <button onclick="closeModal('privacyModal')"
+                    class="bg-primary text-white px-6 py-2 rounded-lg font-bold">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // 1. Initialize Swiper (Hero Slider)
+        var swiper = new Swiper(".mySwiper", {
+            spaceBetween: 0,
+            effect: "fade",
+            centeredSlides: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+
+        // 2. Initialize AOS (Animations)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50
+        });
+
+        // 3. Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+            }, 800);
+        });
+
+        // 4. Navbar Glass Effect on Scroll
+        const navbar = document.getElementById('navbar');
+        const navTexts = document.querySelectorAll('.nav-text');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass', 'shadow-sm', 'py-4');
+                navbar.classList.remove('py-6');
+                navTexts.forEach(el => {
+                    el.classList.remove('text-white', 'text-white/90');
+                    el.classList.add('text-primary');
+                });
+            } else {
+                navbar.classList.remove('glass', 'shadow-sm', 'py-4');
+                navbar.classList.add('py-6');
+                navTexts.forEach(el => {
+                    el.classList.add('text-white');
+                    el.classList.remove('text-primary');
+                });
+            }
+        });
+
+        // 5. Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('menu-overlay');
+
+        function toggleMenu() {
+            if (mobileMenu.classList.contains('closed')) {
+                mobileMenu.classList.remove('closed');
+                mobileMenu.classList.add('open');
+                overlay.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('closed');
+                mobileMenu.classList.remove('open');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // 6. Modal Logic
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+    </script>
+</body>
+
+</html>
